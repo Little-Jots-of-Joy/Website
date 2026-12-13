@@ -25,3 +25,7 @@ alongside HSTS (one year, include subdomains, no preload yet), `X-Content-Type-O
 - Any new external origin (for example an email sign-up provider in `form-action`) needs a new ADR that names the exact origin.
 - Some Astro features or third-party components may be unusable without loosening the policy; that cost is accepted.
 - HSTS preload waits until the site has run for a few weeks without issues and every subdomain is confirmed HTTPS.
+
+## Amendments
+
+- 2026-12-13: `Permissions-Policy` now opts out of `browsing-topics` in place of `interest-cohort`. Chrome removed FLoC (`interest-cohort`) and logs it as an unrecognised feature; the Topics API (`browsing-topics`) replaced it. Same intent (no interest-based ad cohorts), so no new ADR.
