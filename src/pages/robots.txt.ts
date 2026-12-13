@@ -1,7 +1,14 @@
 import type { APIRoute } from 'astro';
+import { site } from '../config/site';
 
-// A Sitemap line (built from site.url) is added in Phase 1 when the sitemap exists.
 export const GET: APIRoute = () =>
-  new Response(['User-agent: *', 'Allow: /', ''].join('\n'), {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-  });
+  new Response(
+    [
+      'User-agent: *',
+      'Allow: /',
+      '',
+      `Sitemap: ${new URL('/sitemap.xml', site.url).href}`,
+      '',
+    ].join('\n'),
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+  );
