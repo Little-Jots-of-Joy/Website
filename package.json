@@ -28,10 +28,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "html-validate": "^11.21.1",
+    "html-validate": "^11.24.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.169.1"
   }
 }
