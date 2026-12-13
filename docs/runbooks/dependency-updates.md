@@ -40,9 +40,20 @@ Routine updates wait 7 days after release (Dependabot `cooldown`), matching pnpm
 
 If you're not comfortable approving the fresh version, waiting out the 7 days is also a valid choice. Record the decision in the PR.
 
+## Accepting a vulnerability instead of fixing it
+
+Sometimes there is no fix yet, or the vulnerable code can't run in our setup. Accepting the risk is a decision for Brion, and it is recorded in three places:
+
+1. **Action log, "Vulnerabilities" tab:** one row per advisory, covering how the package gets in, the exposure, the decision, the GitHub alert numbers and what would make us look again.
+2. **GitHub:** dismiss the Dependabot and code-scanning alerts with a short reason that points to the Vulnerabilities tab.
+3. **`osv-scanner.toml`:** OSV-Scanner doesn't read GitHub dismissals, so add an `[[IgnoredVulns]]` entry with the advisory ID, a `reason` and an `effectiveUntil` date no more than three months out. When the date passes, the scan fails again and forces a fresh look.
+
+When the fix arrives, take the update, delete the `osv-scanner.toml` entry and close the row.
+
 ## Monthly check (15 minutes)
 
 - Security tab: no open Dependabot, code scanning or secret scanning alerts
+- Vulnerabilities tab: accepted rows still hold up (check their "Re-check when" column), and no `osv-scanner.toml` entry expires within a month
 - No Dependabot PRs older than a week
 - Scorecard result has not dropped
 - `security.txt` expiry is more than a month away (also in the calendar)
