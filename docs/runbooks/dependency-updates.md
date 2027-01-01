@@ -44,7 +44,7 @@ If you're not comfortable approving the fresh version, waiting out the 7 days is
 
 Sometimes there is no fix yet, or the vulnerable code can't run in our setup. Accepting the risk is a decision for Brion, and it is recorded in three places:
 
-1. **Action log, "Vulnerabilities" tab:** one row per advisory, covering how the package gets in, the exposure, the decision, the GitHub alert numbers and what would make us look again.
+1. **Action log, "Vulnerabilities" tab:** the Google Sheet "LJoJ Action Log" in the LJoJ Workspace shared drive "Project Mangement" (not the stale copy in Brion's personal Drive). One row per advisory, covering how the package gets in, the exposure, the decision, the GitHub alert numbers and what would make us look again.
 2. **GitHub:** dismiss the Dependabot and code-scanning alerts with a short reason that points to the Vulnerabilities tab.
 3. **`osv-scanner.toml`:** OSV-Scanner doesn't read GitHub dismissals, so add an `[[IgnoredVulns]]` entry with the advisory ID, a `reason` and an `effectiveUntil` date no more than three months out. When the date passes, the scan fails again and forces a fresh look.
 
