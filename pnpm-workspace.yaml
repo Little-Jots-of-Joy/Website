@@ -19,3 +19,10 @@ minimumReleaseAge: 10080
 
 # Fail if a package's publishing trust level drops between releases.
 trustPolicy: no-downgrade
+
+# Security override (V11-V14, 2027-01-01, Brion): miniflare pins ws 8.23.1,
+# which has four high DoS advisories (fixed in 8.23.2 and 8.23.4). Dev-only:
+# ws runs in the local wrangler dev server. Remove once a miniflare release
+# depends on ws >= 8.23.4 (action 89 in the action log).
+overrides:
+  ws: 8.23.4
